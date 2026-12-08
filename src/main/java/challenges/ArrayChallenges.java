@@ -12,14 +12,29 @@ public class ArrayChallenges {
     //   cheapest({5.0})              -> 5.0
     //   cheapest({})                 -> 0.0
     public static double cheapest(double[] prices) {
-        return 0.0;   // YOUR CODE
+        if (prices.length == 0) {
+            return 0.0;
+        }
+        double lowest = prices[0];
+        for (double price : prices) {
+            if (price < lowest) {
+                lowest = price;
+            }
+        }
+        return lowest;
     }
 
     // How many prices are MORE than limit? (Equal to limit does not count.)
     //   countOver({3.25, 2.00, 4.50}, 3.00) -> 2
     //   countOver({3.25, 2.00, 4.50}, 4.50) -> 0
     public static int countOver(double[] prices, double limit) {
-        return 0;   // YOUR CODE
+        int count = 0;
+        for (double price : prices) {
+            if (price > limit) {
+                count++;
+            }
+        }
+        return count;
     }
 
     // Each row is one day. Each number in the row is how many cups were sold in one hour.
@@ -28,6 +43,18 @@ public class ArrayChallenges {
     //   busiestDay({{5, 9}, {20, 1}, {3, 3}}) -> 1    (row totals are 14, 21, 6)
     //   busiestDay({{4, 4}, {8}})             -> 0    (a tie: 8 and 8, so the first)
     public static int busiestDay(int[][] cups) {
-        return 0;   // YOUR CODE
+        int bestDay = -1;
+        int bestTotal = 0;
+        for (int day = 0; day < cups.length; day++) {
+            int total = 0;
+            for (int hourlySales : cups[day]) {
+                total += hourlySales;
+            }
+            if (bestDay == -1 || total > bestTotal) {
+                bestDay = day;
+                bestTotal = total;
+            }
+        }
+        return bestDay;
     }
 }
