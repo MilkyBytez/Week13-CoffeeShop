@@ -14,7 +14,13 @@ public class ListChallenges {
     //   removeSoldOut(["Latte", "Bagel", "latte"], "LATTE") -> ["Bagel"]
     //   removeSoldOut(["Tea"], "Coffee")                    -> ["Tea"]
     public static ArrayList<String> removeSoldOut(ArrayList<String> items, String soldOut) {
-        return new ArrayList<>();   // YOUR CODE
+        ArrayList<String> available = new ArrayList<>();
+        for (String item : items) {
+            if (!item.equalsIgnoreCase(soldOut)) {
+                available.add(item);
+            }
+        }
+        return available;
     }
 
     // The longest name in the list. If two tie, give back the first one.
@@ -22,7 +28,13 @@ public class ListChallenges {
     //   longestName(["Mo", "Jordan", "Skye"]) -> "Jordan"
     //   longestName(["Ana", "Bob"])           -> "Ana"
     public static String longestName(ArrayList<String> names) {
-        return "";   // YOUR CODE
+        String longestname = "";
+        for (String name : names) {
+            if (name.length() > longestname.length()) {
+                longestname = name;
+            }
+        }
+        return longestname;
     }
 
     // Did any name order twice? Give back true if the same String (exactly, with equals)
@@ -31,6 +43,13 @@ public class ListChallenges {
     //   hasRepeat(["Mo", "Ana", "mo"]) -> false   (capital M is different)
     //   hasRepeat([])                  -> false
     public static boolean hasRepeat(ArrayList<String> names) {
-        return false;   // YOUR CODE
+        for (int i = 0; i < names.size(); i++) {
+            for (int n = i + 1; n < names.size(); n++) {
+                if (names.get(i).equals(names.get(n))) {
+                    return true;
+                }
+            }
+        }
+        return false;
     }
 }
