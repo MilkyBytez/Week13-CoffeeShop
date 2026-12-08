@@ -13,8 +13,32 @@ package coffeeshop;
 // Then drag check/coffeeshop/FoodTest.java into src/test/java/coffeeshop/ and run it.
 // Commit message (after Drink is green too):  step 2: Drink and Food
 
-public class Food {
+public class Food extends MenuItem {
+    public static final double HEAT_FEE = 0.50;
+    private boolean isHeated;
 
-    // YOUR CODE
+    public Food(String name, double price, boolean isHeated) {
+        super(name, price);
+        this.isHeated = isHeated;
+    }
+
+    public boolean isHeated() { return isHeated; }
+
+    @Override
+    public double getPrice() {
+        if (isHeated) {
+            return super.getPrice() + HEAT_FEE;
+        }
+        return super.getPrice();
+    }
+
+    @Override
+    public String toString(){
+        if (isHeated) {
+            return super.getName() + ", heated - $" + String.format("%.2f", getPrice());
+        }
+        return super.toString();
+    }
+
 
 }

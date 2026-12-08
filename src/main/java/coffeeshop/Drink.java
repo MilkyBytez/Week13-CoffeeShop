@@ -14,8 +14,42 @@ package coffeeshop;
 // Then drag check/coffeeshop/DrinkTest.java into src/test/java/coffeeshop/ and run it.
 // Commit message (after Food is green too):  step 2: Drink and Food
 
-public class Drink {
+public class Drink extends MenuItem {
+    public static final double MEDIUM_UPCHARGE = 0.50;
+    public static final double LARGE_UPCHARGE = 1.00;
+    private  final char size;
 
-    // YOUR CODE
+    public Drink(String name, double price, char size) {
+        super(name, price);
+        char upper = Character.toUpperCase(size);
+        if (upper == 'M' || upper == 'L') {
+            this.size = upper;
+        } else {
+            this.size = 'S';
+        }
+    }
+     public char getSize() { return size;}
+
+    @Override
+    public double getPrice() {
+        double total = super.getPrice();
+        if(size == 'M'){
+            return total + MEDIUM_UPCHARGE;
+        }
+        if(size == 'L'){
+            return total + LARGE_UPCHARGE;
+        }
+        return total;
+    }
+
+    @Override
+    public boolean isDrink(){
+        return true;
+    }
+
+    @Override
+    public String toString(){
+        return getName() + " (" + size + ") - $" + String.format("%.2f", getPrice());
+    }
 
 }
