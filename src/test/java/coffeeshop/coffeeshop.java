@@ -180,5 +180,34 @@ class MenuTest {
         assertTrue(text.contains("8. Breakfast Sandwich - $4.50"), text);
     }
 }
+class OrderTest {
 
+    private Order latteAndBagel() {
+        Order order = new Order();
+        order.addItem(new Drink("Latte", 3.25, 'M'));    // 3.75
+        order.addItem(new Food("Bagel", 2.75, true));    // 3.25
+        return order;
+    }
+
+    @Test
+    void newOrderIsEmpty() {
+        Order order = new Order();
+        assertTrue(order.isEmpty());
+        assertEquals(0, order.getItemCount());
+        assertEquals(0.0, order.getSubtotal(), 0.001);
+    }
+
+    @Test
+    void eachNewOrderGetsTheNextNumber() {
+        Order first = new Order();
+        Order second = new Order();
+        assertEquals(first.getOrderNumber() + 1, second.getOrderNumber());
+    }
+
+    @Test
+    void addItemCountsItems() {
+        Order order = latteAndBagel();
+        assertEquals(2, order.getItemCount());
+        assertFalse(order.isEmpty());
+    }}
 
